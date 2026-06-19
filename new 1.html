@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please Stay - Andrew & Gwen 🕷️💔</title>
+    <style>
+        :root {
+            --spidey-red: #ff2a3b;
+            --spidey-blue: #0055ff;
+            --spotify-green: #1DB954;
+            --deep-black: #05070c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-black);
+            background: 
+                radial-gradient(circle at 50% 50%, transparent 20%, var(--deep-black) 80%),
+                radial-gradient(ellipse at top left, rgba(255, 42, 59, 0.15), transparent 40%),
+                radial-gradient(ellipse at bottom right, rgba(0, 85, 255, 0.15), transparent 40%),
+                repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 50px, rgba(255, 255, 255, 0.015) 50px, rgba(255, 255, 255, 0.015) 51px);
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .main-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .text-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .please-stay {
+            font-family: 'Impact', sans-serif;
+            font-size: 3.5rem;
+            color: var(--spidey-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            animation: textGlowPulse 2s infinite alternate;
+            text-shadow: 0 0 15px rgba(255, 42, 60, 0.6);
+        }
+
+        /* 💔 العبارة الحزينة الجديدة المعبّرة */
+        .love-sad-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-style: italic;
+            margin-top: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+            max-width: 400px;
+            line-height: 1.4;
+        }
+
+        .side-text {
+            position: absolute;
+            left: -110px;
+            top: 45%;
+            transform: rotate(-90deg);
+            font-family: 'Impact', sans-serif;
+            font-size: 2.2rem;
+            color: rgba(255, 42, 59, 0.15);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .spotify-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            padding: 35px;
+            width: 85%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,1);
+            position: relative;
+            text-align: left;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spotify-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 35px 70px rgba(255, 42, 59, 0.25);
+        }
+
+        .song-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .album-art {
+            width: 75px;
+            height: 75px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            background: url('https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=300&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+        }
+
+        .song-details {
+            margin-left: 15px;
+        }
+
+        .song-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #111;
+            margin: 0;
+        }
+
+        .artist-name {
+            font-size: 1rem;
+            color: #555;
+            margin: 4px 0 0 0;
+        }
+
+        .lyrics-box {
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.6;
+            color: #000;
+            margin-bottom: 25px;
+        }
+
+        .lyrics-line {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .lyrics-line:nth-child(1) { animation-delay: 0.3s; }
+        .lyrics-line:nth-child(2) { animation-delay: 1s; }
+        .lyrics-line:nth-child(3) { animation-delay: 1.8s; }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .spotify-logo {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .spotify-logo svg {
+            margin-right: 6px;
+        }
+
+        .andrew-tag {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            background: #111;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            box-shadow: 2px 2px 0px var(--spidey-red);
+        }
+
+        .audio-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            gap: 4px;
+            height: 35px;
+        }
+
+        .bar {
+            width: 4px;
+            height: 4px;
+            background-color: var(--spidey-red);
+            border-radius: 2px;
+            transition: height 0.1s ease;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, var(--spidey-red), #99000c);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(255, 42, 59, 0.4);
+            transition: all 0.3s ease;
+            z-index: 5;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .play-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--spidey-blue), #0022aa);
+            box-shadow: 0 10px 25px rgba(0, 85, 255, 0.4);
+        }
+
+        .spidey-hanging-mask {
+            position: absolute;
+            top: -20px;
+            right: 15px;
+            width: 45px;
+            height: 70px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/9/90/Spiderman_mask.svg') no-repeat center center;
+            background-size: contain;
+            animation: maskSwing 3s ease-in-out infinite alternate;
+            transform-origin: top center;
+            filter: drop-shadow(0 0 10px rgba(255,42,59,0.5));
+            z-index: 4;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes textGlowPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--spidey-red)); }
+            100% { transform: scale(1.02); filter: drop-shadow(0 0 20px var(--spidey-red)); }
+        }
+
+        @keyframes maskSwing {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 🎵 الأغنية الأصلية المباشرة من الإنترنت جاهزة بالكامل ومضبوطة للتأخر/القفز التلقائي -->
+    <audio id="bgMusic" loop src="https://archive.org/download/phillip-phillips-gone-gone-gone/Phillip%20Phillips%20-%20Gone%2C%20Gone%2C%20Gone.mp3" type="audio/mpeg"></audio>
+
+    <div class="main-wrapper">
+        <div class="text-container">
+            <div class="please-stay">Please Stay</div>
+            <div class="love-sad-text">"Even in another universe, I would still look for you." 💔</div>
+        </div>
+        <div class="side-text">GONE, GONE, GONE</div>
+
+        <div class="spotify-card">
+            <div class="spidey-hanging-mask"></div>
+
+            <div class="song-header">
+                <div class="album-art"></div>
+                <div class="song-details">
+                    <h2 class="song-title">Gone, Gone, Gone</h2>
+                    <p class="artist-name">Phillip Phillips</p>
+                </div>
+            </div>
+
+            <div class="lyrics-box">
+                <div class="lyrics-line">Baby, I'm not movin' on</div>
+                <div class="lyrics-line">I'll love you long after you're gone</div>
+                <div class="lyrics-line" style="color: var(--spidey-red);">For you, for you</div>
+            </div>
+
+            <div class="audio-visualizer" id="visualizer">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+
+            <div class="card-footer">
+                <div class="spotify-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.075-.336.135-.668.47-.743 3.856-.88 7.15-.51 9.822 1.13.296.178.387.563.206.858zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.847-.107-.972-.52-.125-.413.107-.847.52-.972 3.676-1.114 8.243-.574 11.35 1.335.366.226.486.706.26 1.073zm.105-2.833C14.42 8.78 8.643 8.59 5.304 9.602c-.512.155-1.05-.133-1.206-.644-.156-.51.132-1.05.644-1.206 3.826-1.16 10.214-.94 14.248 1.454.46.273.61.87.337 1.33-.273.46-.87.61-1.33.337z"/></svg>
+                    &nbsp;Spotify
+                </div>
+                <div class="andrew-tag">AnDReW GaRFiELD</div>
+            </div>
+        </div>
+
+        <button class="play-btn" onclick="togglePlay()">Play Music 🕸️</button>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const bars = document.querySelectorAll('.bar');
+        let intervalId = null;
+        
+        // ⏱️ ضبط وقت البدء ليكون دقيقاً عند بداية مقطع اللايركس الحزين (الثانية 48 بالظبط من الأغنية الأصلية)
+        const targetStartTime = 48;
+
+        music.addEventListener('loadedmetadata', function() {
+            music.currentTime = targetStartTime;
+        });
+
+        function togglePlay() {
+            if (music.paused) {
+                // إذا حاول المستخدم تشغيلها من البداية بالخطأ، يتم إرجاعها للمقطع المطلوب
+                if(music.currentTime < 40) {
+                    music.currentTime = targetStartTime;
+                }
+                
+                music.play().catch(e => {
+                    console.log("Browser blocked auto-play, trying reload...");
+                    music.load();
+                    music.currentTime = targetStartTime;
+                    music.play();
+                });
+                document.querySelector('.play-btn').innerText = "Pause ⏸️";
+                startVisualizer();
+            } else {
+                music.pause();
+                document.querySelector('.play-btn').innerText = "Play Music 🕸️";
+                stopVisualizer();
+            }
+        }
+
+        function startVisualizer() {
+            intervalId = setInterval(() => {
+                bars.forEach(bar => {
+                    const height = Math.random() * 30 + 5;
+                    bar.style.height = height + 'px';
+                    bar.style.backgroundColor = Math.random() > 0.5 ? 'var(--spidey-red)' : 'var(--spidey-blue)';
+                });
+            }, 100);
+        }
+
+        function stopVisualizer() {
+            clearInterval(intervalId);
+            bars.forEach(bar => {
+                bar.style.height = '4px';
+                bar.style.backgroundColor = 'var(--spidey-red)';
+            });
+        }
+
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class SpideyParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.speed = Math.random() * 1.2 + 0.6;
+                this.size = Math.random() * 6 + 4;
+                this.opacity = Math.random() * 0.3 + 0.1;
+                this.type = Math.random() > 0.4 ? 'heart' : 'web-node';
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                if (this.type === 'heart') {
+                    ctx.fillStyle = '#ff2a3b';
+                    ctx.moveTo(this.x, this.y);
+                    ctx.bezierCurveTo(this.x, this.y-3, this.x-5, this.y-3, this.x-5, this.y+2);
+                    ctx.bezierCurveTo(this.x-5, this.y+6, this.x, this.y+10, this.x, this.y+12);
+                    ctx.bezierCurveTo(this.x, this.y+10, this.x+5, this.y+6, this.x+5, this.y+2);
+                    ctx.bezierCurveTo(this.x+5, this.y-3, this.x, this.y-3, this.x, this.y);
+                    ctx.fill();
+                } else {
+                    ctx.strokeStyle = 'rgba(0, 85, 255, 0.3)';
+                    ctx.lineWidth = 1;
+                    ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        for(let i=0; i<35; i++) particles.push(new SpideyParticle());
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
